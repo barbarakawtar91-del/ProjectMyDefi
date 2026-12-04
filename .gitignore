@@ -1,0 +1,23 @@
+# Angular
+node_modules/
+.angular/
+dist/
+
+# Spring Boot
+target/
+*.class
+
+# IDE
+.idea/
+.vscode/
+
+# Configuration sensible
+.env
+.env.*
+application-local.properties
+application-local.yml
+
+# Logs
+*.log
+log.txt
+application.properties

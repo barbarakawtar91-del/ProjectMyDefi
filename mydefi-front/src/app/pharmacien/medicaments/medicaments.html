@@ -1,0 +1,238 @@
+
+<main class="medicaments-page">
+
+  <!-- En-tête -->
+  <header class="page-header">
+    <div>
+      <span class="sur-titre">ESPACE PHARMACIEN</span>
+      <h1>Gestion des médicaments</h1>
+      <p>Gérez vos médicaments et surveillez votre stock facilement.</p>
+    </div>
+
+    <div class="header-icon">✚</div>
+  </header>
+
+  <!-- Statistiques -->
+  <section class="stats-grid">
+
+    <article class="stat-card">
+      <div class="stat-icon green">▣</div>
+      <div>
+        <span>Total médicaments</span>
+        <strong>{{ total() }}</strong>
+        <small>Références enregistrées</small>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon mint">✓</div>
+      <div>
+        <span>Disponibles</span>
+        <strong>{{ disponibles() }}</strong>
+        <small>Stock suffisant</small>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon orange">!</div>
+      <div>
+        <span>Stock faible</span>
+        <strong>{{ stockFaible() }}</strong>
+        <small>À réapprovisionner</small>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon red">×</div>
+      <div>
+        <span>Ruptures</span>
+        <strong>{{ ruptures() }}</strong>
+        <small>Indisponibles</small>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Formulaire -->
+  <section class="form-card">
+
+    <div class="section-heading">
+      <div>
+        <h2>{{ editionId !== null ? 'Modifier un médicament' : 'Ajouter un médicament' }}</h2>
+        <p>Renseignez les informations du médicament.</p>
+      </div>
+
+      <span class="form-symbol">＋</span>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Nom du médicament</label>
+        <input
+          type="text"
+          placeholder="Ex : Doliprane"
+          [(ngModel)]="nouveau.nom">
+      </div>
+
+      <div class="field">
+        <label>Dosage</label>
+        <input
+          type="text"
+          placeholder="Ex : 1000 mg"
+          [(ngModel)]="nouveau.dosage">
+      </div>
+
+      <div class="field">
+        <label>Quantité en boîtes</label>
+        <input
+          type="number"
+          min="0"
+          [(ngModel)]="nouveau.quantite">
+      </div>
+
+      <div class="field">
+        <label>Seuil d'alerte</label>
+        <input
+          type="number"
+          min="0"
+          [(ngModel)]="nouveau.seuil">
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+
+      @if (editionId !== null) {
+        <button class="btn-cancel" type="button" (click)="viderFormulaire()">
+          Annuler
+        </button>
+
+        <button
+          class="btn-primary"
+          type="button"
+          (click)="enregistrerModification()">
+          Enregistrer les modifications
+        </button>
+      } @else {
+        <button
+          class="btn-primary"
+          type="button"
+          (click)="ajouter()">
+          + Ajouter le médicament
+        </button>
+      }
+
+    </div>
+
+  </section>
+
+  <!-- Liste -->
+  <section class="table-card">
+
+    <div class="table-heading">
+      <div>
+        <h2>Liste des médicaments</h2>
+        <p>Consultez et gérez les produits de votre pharmacie.</p>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          placeholder="Rechercher un médicament..."
+          [value]="recherche()"
+          (input)="recherche.set($any($event.target).value)">
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+
+        <thead>
+          <tr>
+            <th>MÉDICAMENT</th>
+            <th>STATUT</th>
+            <th>QUANTITÉ</th>
+            <th>SEUIL D'ALERTE</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (m of visibles(); track m.id) {
+            <tr>
+
+              <td>
+                <div class="medicine-name">
+                  <div class="medicine-icon">✚</div>
+                  <div>
+                    <strong>{{ m.nom }}</strong>
+                    <small>{{ m.dosage }}</small>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <span class="status"
+                  [class.status-ok]="statut(m) === 'ok'"
+                  [class.status-low]="statut(m) === 'faible'"
+                  [class.status-out]="statut(m) === 'rupture'">
+                  {{ libelle(m) }}
+                </span>
+              </td>
+
+              <td>
+                <strong class="quantity">{{ m.quantite }}</strong>
+                <small class="unit">boîtes</small>
+              </td>
+
+              <td>{{ m.seuil }} boîtes</td>
+
+              <td>
+                <div class="actions">
+
+                  <button
+                    class="action-btn edit"
+                    type="button"
+                    title="Modifier"
+                    (click)="modifier(m)">
+                    ✎
+                  </button>
+
+                  <button
+                    class="action-btn delete"
+                    type="button"
+                    title="Supprimer"
+                    (click)="supprimer(m)">
+                    ×
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty-state">
+                <div>⌕</div>
+                <strong>Aucun médicament trouvé</strong>
+                <p>Essayez un autre nom ou ajoutez un médicament.</p>
+              </td>
+            </tr>
+          }
+
+        </tbody>
+
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span>{{ visibles().length }} médicament(s) affiché(s)</span>
+      <span>Gestion du stock MyDefi</span>
+    </div>
+
+  </section>
+
+</main>

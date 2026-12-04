@@ -1,0 +1,500 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f5f8f6;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #24352c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.medicaments-page {
+  width: 100%;
+  max-width: 1450px;
+  margin: auto;
+  padding: 35px 40px 50px;
+}
+
+/* En-tête */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.sur-titre {
+  color: #478b64;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.page-header h1 {
+  font-size: 29px;
+  margin: 8px 0;
+  font-weight: 750;
+  color: #244b35;
+}
+
+.page-header p,
+.section-heading p,
+.table-heading p {
+  margin: 0;
+  color: #829087;
+  font-size: 13px;
+}
+
+.header-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 16px;
+  background: #e1efe5;
+  color: #287044;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+}
+
+/* Statistiques */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid #edf1ed;
+  border-radius: 13px;
+  padding: 21px 17px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 3px 12px rgba(30, 65, 43, 0.035);
+}
+
+.stat-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.stat-icon.green {
+  background: #e6f2e9;
+  color: #34794b;
+}
+
+.stat-icon.mint {
+  background: #e6f5ef;
+  color: #26916a;
+}
+
+.stat-icon.orange {
+  background: #fff2df;
+  color: #d38a25;
+}
+
+.stat-icon.red {
+  background: #fcebea;
+  color: #d25c57;
+}
+
+.stat-card span,
+.stat-card small {
+  display: block;
+  color: #87938a;
+  font-size: 11px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 25px;
+  color: #294b36;
+  margin: 4px 0;
+}
+
+.stat-card small {
+  font-size: 10px;
+}
+
+/* Formulaire */
+
+.form-card,
+.table-card {
+  background: white;
+  border: 1px solid #edf1ed;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(30, 65, 43, 0.035);
+}
+
+.section-heading,
+.table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.section-heading h2,
+.table-heading h2 {
+  font-size: 17px;
+  color: #294c36;
+  margin: 0 0 7px;
+}
+
+.form-symbol {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #e9f3eb;
+  color: #34784a;
+  font-size: 23px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  color: #526459;
+  margin-bottom: 9px;
+}
+
+.field input {
+  width: 100%;
+  height: 43px;
+  border: 1px solid #e1e9e2;
+  border-radius: 8px;
+  padding: 0 12px;
+  outline: none;
+  color: #344d3c;
+  font-size: 12px;
+  background: #fcfdfc;
+  transition: 0.2s;
+}
+
+.field input:focus,
+.search-box:focus-within {
+  border-color: #4b9160;
+  box-shadow: 0 0 0 3px rgba(75, 145, 96, 0.09);
+}
+
+.field input::placeholder {
+  color: #aab4ac;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-primary,
+.btn-cancel {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 19px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-primary {
+  background: #34794b;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #245f39;
+}
+
+.btn-cancel {
+  background: #edf1ed;
+  color: #526459;
+}
+
+/* Tableau */
+
+.table-heading {
+  margin-bottom: 20px;
+}
+
+.search-box {
+  height: 41px;
+  width: 265px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #e4ebe5;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.search-box span {
+  color: #76917c;
+  font-size: 22px;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 11px;
+  color: #344d3c;
+}
+
+.search-box input::placeholder {
+  color: #a5afa7;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+thead {
+  background: #f7faf7;
+}
+
+th {
+  padding: 15px 13px;
+  text-align: left;
+  color: #87958b;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 15px 13px;
+  border-bottom: 1px solid #eff2ef;
+  font-size: 12px;
+  color: #58685d;
+}
+
+tbody tr:hover {
+  background: #fbfdfb;
+}
+
+.medicine-name {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.medicine-icon {
+  width: 36px;
+  height: 36px;
+  background: #eaf3ec;
+  color: #34794b;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+
+.medicine-name strong {
+  display: block;
+  color: #344d3c;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.medicine-name small {
+  color: #9aa69c;
+  font-size: 10px;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.status-ok {
+  background: #e7f4e9;
+  color: #34804b;
+}
+
+.status-low {
+  background: #fff2df;
+  color: #c3852c;
+}
+
+.status-out {
+  background: #fcebea;
+  color: #cf5954;
+}
+
+.quantity {
+  color: #344d3c;
+}
+
+.unit {
+  color: #9aa69c;
+  margin-left: 4px;
+  font-size: 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  width: 31px;
+  height: 31px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.action-btn.edit {
+  background: #eaf2eb;
+  color: #34794b;
+}
+
+.action-btn.edit:hover {
+  background: #d6e9d9;
+}
+
+.action-btn.delete {
+  background: #fceeed;
+  color: #d15b55;
+}
+
+.action-btn.delete:hover {
+  background: #f7d9d6;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 15px;
+}
+
+.empty-state div {
+  font-size: 30px;
+  color: #8da993;
+  margin-bottom: 10px;
+}
+
+.empty-state strong {
+  color: #46614d;
+  font-size: 14px;
+}
+
+.empty-state p {
+  color: #98a49b;
+  font-size: 11px;
+}
+
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 17px;
+  color: #99a49b;
+  font-size: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .medicaments-page {
+    padding: 22px 14px;
+  }
+
+  .page-header h1 {
+    font-size: 23px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 13px 10px;
+    gap: 9px;
+  }
+
+  .stat-card strong {
+    font-size: 21px;
+  }
+
+  .stat-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .form-card,
+  .table-card {
+    padding: 17px 13px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    flex: 1;
+  }
+}

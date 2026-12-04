@@ -1,0 +1,248 @@
+
+<main class="stock-page">
+
+  <header class="stock-header">
+    <div>
+      <p class="sur-titre">ESPACE PHARMACIEN / INVENTAIRE</p>
+      <h1>Gestion du stock</h1>
+      <p class="description">
+        Suivez les quantités disponibles et anticipez les besoins de votre pharmacie.
+      </p>
+    </div>
+
+    <div class="date-info">
+      <span>Votre pharmacie</span>
+      <strong>{{ pharmacie }}</strong>
+    </div>
+  </header>
+
+  <!-- Statistiques -->
+
+  <section class="statistiques">
+
+    <article class="stat-card">
+      <div class="stat-icon vert">▤</div>
+      <div>
+        <p>Références</p>
+        <h2>{{ total() }}</h2>
+        <span>Médicaments enregistrés</span>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon vert">▦</div>
+      <div>
+        <p>Boîtes disponibles</p>
+        <h2>{{ totalBoites() }}</h2>
+        <span>Quantité totale en stock</span>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon orange">!</div>
+      <div>
+        <p>Stock faible</p>
+        <h2>{{ aReappro().length }}</h2>
+        <span>À réapprovisionner</span>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon rouge">×</div>
+      <div>
+        <p>Ruptures</p>
+        <h2>{{ ruptures().length }}</h2>
+        <span>Médicaments indisponibles</span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Tableau du stock -->
+
+  <section class="stock-content">
+
+    <div class="section-heading">
+      <div>
+        <h2>Inventaire des médicaments</h2>
+        <p>Consultez et surveillez votre stock actuel.</p>
+      </div>
+
+      <span class="nombre">
+        {{ visibles().length }} résultats
+      </span>
+    </div>
+
+    <!-- Recherche et filtres -->
+
+    <div class="toolbar">
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          placeholder="Rechercher un médicament..."
+          [value]="recherche()"
+          (input)="onRecherche($event)"
+        />
+      </div>
+
+      <div class="filters">
+        <button
+          [class.active]="filtre() === 'tous'"
+          (click)="filtre.set('tous')">
+          Tout
+        </button>
+
+        <button
+          [class.active]="filtre() === 'reappro'"
+          (click)="filtre.set('reappro')">
+          Stock faible
+        </button>
+
+        <button
+          [class.active]="filtre() === 'peremption'"
+          (click)="filtre.set('peremption')">
+          Péremption proche
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Tableau -->
+
+    <div class="table-container">
+      <table>
+
+        <thead>
+          <tr>
+            <th>Médicament</th>
+            <th>Prix unitaire</th>
+            <th>Quantité</th>
+            <th>Niveau du stock</th>
+            <th>Expiration</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (m of visibles(); track m.id) {
+
+            <tr>
+
+              <td>
+                <div class="medicament-name">
+                  <strong>{{ m.nom }}</strong>
+                  <span>{{ m.dosage }}</span>
+                </div>
+              </td>
+
+              <td class="prix">
+                {{ m.prix }} DH
+              </td>
+
+              <td>
+                <strong>{{ m.quantite }}</strong>
+                <span class="max"> / {{ m.max }}</span>
+              </td>
+
+              <td class="niveau-cell">
+                <div class="progress">
+                  <div
+                    class="progress-fill"
+                    [class]="statut(m)"
+                    [style.width.%]="pourcentage(m)">
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <div class="expiration"
+                     [class.expiration-proche]="joursRestants(m) <= 60">
+                  {{ m.expiration | date:'MM/yyyy' }}
+
+                  @if (joursRestants(m) <= 60) {
+                    <small>Dans {{ joursRestants(m) }} jours</small>
+                  }
+                </div>
+              </td>
+
+              <td>
+                <span class="status"
+                      [class]="statut(m)">
+                  <span class="status-dot"></span>
+                  {{ libelle(m) }}
+                </span>
+              </td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="6" class="empty">
+                Aucun médicament trouvé.
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+    </div>
+
+  </section>
+
+  <!-- Réapprovisionnement -->
+
+  <section class="reappro-section">
+
+    <div class="reappro-header">
+      <div>
+        <h2>Liste de réapprovisionnement</h2>
+        <p>Les médicaments qui nécessitent une nouvelle commande.</p>
+      </div>
+
+      <button
+        class="copy-button"
+        (click)="copierListe()"
+        [disabled]="aReappro().length === 0">
+        {{ copie() ? '✓ Liste copiée' : 'Copier la liste' }}
+      </button>
+    </div>
+
+    @if (aReappro().length > 0) {
+
+      <div class="reappro-list">
+
+        @for (m of aReappro(); track m.id) {
+
+          <div class="reappro-item">
+            <div>
+              <strong>{{ m.nom }}</strong>
+              <span>{{ m.dosage }}</span>
+            </div>
+
+            <div class="reappro-quantity">
+              <span>À commander</span>
+              <strong>+{{ m.max - m.quantite }} boîtes</strong>
+            </div>
+          </div>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <p class="empty">
+        Aucun médicament à réapprovisionner actuellement.
+      </p>
+
+    }
+
+  </section>
+
+</main>

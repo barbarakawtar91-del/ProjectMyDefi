@@ -1,0 +1,157 @@
+<div class="patient-layout">
+
+  <app-patient-sidebar />
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="breadcrumb">
+        <span>MyDefi</span>
+        <span class="sep">/</span>
+        <strong>Médicaments</strong>
+      </div>
+
+      <div class="user-area">
+        <div class="user-text">
+          <strong>{{ nom }}</strong>
+          <span>Patient</span>
+        </div>
+        <div class="avatar">{{ initiale }}</div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <div class="hero-texte">
+        <span class="eyebrow"><span class="trait"></span>TROUVER, SIMPLEMENT</span>
+
+        <h1>Votre médicament, <em>près de chez vous.</em></h1>
+
+        <p class="lead">
+          Tapez le nom d'un médicament : MyDefi affiche les pharmacies concernées,
+          leur distance et la disponibilité indiquée.
+        </p>
+
+        <div class="barre" role="search">
+          <div class="champ">
+            <label for="medicament" class="sr-only">Nom du médicament</label>
+            <span class="loupe" aria-hidden="true">⌕</span>
+            <input id="medicament" autocomplete="off"
+                   [ngModel]="medicament" (ngModelChange)="onSaisie($event)"
+                   placeholder="Nom du médicament (ex : Doliprane)"
+                   (keyup.enter)="rechercher()" />
+
+            @if (suggestions().length > 0) {
+              <ul class="suggestions">
+                @for (m of suggestions(); track m.id) {
+                  <li (click)="choisir(m)">
+                    <strong>{{ m.nom }}</strong>
+                    <span>{{ m.dosage }} · {{ m.forme }}</span>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+
+          <button type="button" class="bouton" (click)="rechercher()" [disabled]="chargement()">
+            Rechercher <span>↗</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <span class="cercle c1"></span>
+        <span class="cercle c2"></span>
+        <div class="coeur">
+          <b>✳</b>
+          <small>MYDEFI CARE</small>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RÉSULTATS -->
+    <section class="resultats" aria-live="polite">
+
+      @if (message()) {
+        <p class="note" [class.erreur]="erreur()">{{ message() }}</p>
+      }
+
+      @if (chargement()) {
+        <p class="etat">Recherche en cours…</p>
+      } @else if (aRecherche() && resultats().length > 0) {
+
+        <div class="tete">
+          <div>
+            <span class="etiquette">RÉSULTATS</span>
+            <h2>Pharmacies pour « {{ terme() }} »</h2>
+          </div>
+          <span class="compte">{{ resultats().length }} {{ resultats().length > 1 ? 'pharmacies' : 'pharmacie' }}</span>
+        </div>
+
+        <div class="liste">
+          @for (p of resultats(); track p.id; let i = $index) {
+            <article class="fiche">
+              <span class="rang">{{ rang(i) }}</span>
+
+              <div class="corps">
+                <h3>{{ p.nom }}</h3>
+                <p class="adresse">{{ p.adresse }}</p>
+
+                <div class="infos">
+                  <span class="distance">{{ p.distanceKm | number:'1.1-1' }} km</span>
+                  <span class="badge" [class]="'badge ' + classe(p.statut)">{{ libelle(p.statut) }}</span>
+                  <span class="maj">Mis à jour {{ ilYa(p.updatedAt) }}</span>
+                </div>
+              </div>
+
+              <a class="appel" [href]="'tel:' + p.telephone">
+                Appeler
+                <span>{{ p.telephone }}</span>
+              </a>
+            </article>
+          }
+        </div>
+
+      } @else if (aRecherche() && !erreur()) {
+
+        <div class="vide">
+          <strong>Aucune pharmacie trouvée</strong>
+          <p>Aucune pharmacie ne signale « {{ terme() }} » pour le moment. Vérifiez l'orthographe ou essayez un autre nom.</p>
+        </div>
+
+      } @else if (!aRecherche()) {
+
+        <div class="tete">
+          <div>
+            <span class="etiquette">COMMENT ÇA MARCHE</span>
+            <h2>Trois étapes, sans courir de pharmacie en pharmacie</h2>
+          </div>
+        </div>
+
+        <ol class="etapes">
+          <li>
+            <b>01</b>
+            <strong>Cherchez</strong>
+            <span>Tapez le nom du médicament ou choisissez-le dans les suggestions.</span>
+          </li>
+          <li>
+            <b>02</b>
+            <strong>Comparez</strong>
+            <span>Consultez la distance et la disponibilité indiquée par chaque pharmacie.</span>
+          </li>
+          <li>
+            <b>03</b>
+            <strong>Appelez</strong>
+            <span>Confirmez par téléphone avant de vous déplacer.</span>
+          </li>
+        </ol>
+
+      }
+
+    </section>
+
+  </main>
+
+</div>

@@ -1,0 +1,150 @@
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: linear-gradient(135deg, #edf7f1, #f7faf8);
+  font-family: Arial, sans-serif;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 42px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(20, 80, 50, 0.09);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.logo-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #168653;
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo h1 {
+  color: #183d2b;
+  font-size: 25px;
+  margin: 0;
+}
+
+.logo h1 span {
+  color: #168653;
+}
+
+.welcome {
+  margin-bottom: 28px;
+}
+
+.welcome h2 {
+  color: #183d2b;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: #78877e;
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: #294a38;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce7df;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #168653;
+  box-shadow: 0 0 0 3px rgba(22, 134, 83, 0.1);
+}
+
+.form-group small {
+  display: block;
+  color: #d33b3b;
+  margin-top: 6px;
+}
+
+.error-message {
+  background: #fff0f0;
+  color: #c62828;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #168653;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: #116b41;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.register-link {
+  margin-top: 25px;
+  text-align: center;
+  color: #758278;
+  font-size: 14px;
+}
+
+.register-link a {
+  color: #168653;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.back-home {
+  display: block;
+  text-align: center;
+  margin-top: 25px;
+  color: #758278;
+  font-size: 13px;
+  text-decoration: none;
+}

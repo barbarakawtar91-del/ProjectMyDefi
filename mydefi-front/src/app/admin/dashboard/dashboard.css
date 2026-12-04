@@ -1,0 +1,70 @@
+:host { display: block; color: #183b30; font-family: 'Segoe UI', system-ui, Arial, sans-serif; font-size: 0.95rem; }
+
+h1 { margin: 0 0 4px; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.01em; color: #173a2a; }
+h2 { margin: 0 0 4px; font-size: 1.05rem; color: #173a2a; }
+p { margin: 0; }
+
+.entete { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.sous-titre { color: #4d5d53; }
+.maj { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: #4d5d53; }
+.maj button { padding: 6px 12px; font: inherit; font-size: 0.8rem; font-weight: 600; color: #1b6440; background: #fff; border: 1px solid #c9dccf; border-radius: 6px; cursor: pointer; }
+.maj button:hover { background: #eef5ef; }
+
+/* ---------- ALERTE ---------- */
+.alerte { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; padding: 14px 18px; background: #fff4e0; border: 1px solid #f3c77a; border-left: 5px solid #f59e0b; border-radius: 8px; }
+.alerte.calme { background: #e8f4ec; border-color: #b9d8c3; border-left-color: #2f8f5b; }
+.alerte-icone { width: 32px; height: 32px; display: grid; place-items: center; flex-shrink: 0; border-radius: 50%; background: #f59e0b; color: #3d2600; font-weight: 800; }
+.calme .alerte-icone { background: #2f8f5b; color: #fff; }
+.alerte-texte { display: flex; flex-direction: column; gap: 2px; color: #5a3a00; }
+.calme .alerte-texte { color: #173a2a; }
+.alerte-texte span { font-size: 0.85rem; }
+.alerte-bouton { padding: 10px 18px; font-weight: 700; color: #fff; background: #1b6440; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 12px rgba(27, 100, 64, 0.28); transition: background 0.2s, transform 0.2s; }
+.alerte-bouton:hover { background: #124c30; transform: translateY(-2px); }
+
+/* ---------- CARTES ---------- */
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.carte { display: flex; flex-direction: column; padding: 20px; background: #fff; border: 1px solid #e3ebe5; border-radius: 12px; color: inherit; text-decoration: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.carte:hover { transform: translateY(-3px); border-color: #9cc3aa; box-shadow: 0 12px 26px rgba(23, 58, 42, 0.12); }
+.carte-haut { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.carte-icone { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: #e3f0e7; color: #1b6440; }
+.carte-icone svg { width: 22px; height: 22px; }
+.carte-titre { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4d5d53; }
+.carte-valeur { margin-bottom: 4px; font-size: 2.3rem; font-weight: 700; line-height: 1.1; color: #173a2a; }
+.carte-texte { margin-bottom: 16px; font-size: 0.85rem; color: #4d5d53; }
+.carte-bas { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.tendance { font-size: 0.8rem; font-weight: 700; }
+.tendance small { font-weight: 400; color: #4d5d53; }
+.hausse { color: #1f7a4a; }
+.baisse { color: #b42318; }
+.gerer { padding: 6px 12px; font-size: 0.82rem; font-weight: 700; color: #1b6440; background: #e3f0e7; border-radius: 999px; transition: background 0.2s, color 0.2s; }
+.carte:hover .gerer { background: #1b6440; color: #fff; }
+
+/* ---------- GRAPHIQUE + ACTIVITÉ ---------- */
+.duo { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-bottom: 20px; }
+.bloc { padding: 20px; background: #fff; border: 1px solid #e3ebe5; border-radius: 12px; }
+.bloc-sous { margin-bottom: 16px; font-size: 0.82rem; color: #4d5d53; }
+
+.barres { display: flex; align-items: flex-end; gap: 10px; }
+.barre-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.piste { width: 100%; height: 140px; display: flex; align-items: flex-end; justify-content: center; }
+.barre { width: 60%; max-width: 44px; background: #2f5d41; border-radius: 6px 6px 0 0; transition: background 0.2s; }
+.barre-col:hover .barre { background: #1b6440; }
+.barre-mois { font-size: 0.78rem; color: #4d5d53; }
+.barre-val { font-size: 0.85rem; color: #173a2a; }
+
+.activites { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.activites li { display: flex; gap: 12px; align-items: flex-start; }
+.activites p { font-size: 0.88rem; color: #183b30; }
+.activites small { font-size: 0.78rem; color: #4d5d53; }
+.point { width: 10px; height: 10px; margin-top: 6px; flex-shrink: 0; border-radius: 50%; background: #9db8a4; }
+.point.attente { background: #f59e0b; }
+.point.ok { background: #2f8f5b; }
+.point.refus { background: #b42318; }
+
+/* ---------- RACCOURCIS ---------- */
+.raccourcis h2 { margin-bottom: 12px; }
+.raccourcis-liste { display: flex; flex-wrap: wrap; gap: 10px; }
+.raccourcis-liste a { padding: 10px 16px; font-size: 0.88rem; font-weight: 600; color: #173a2a; background: #fff; border: 1px solid #c9dccf; border-radius: 8px; text-decoration: none; transition: 0.2s; }
+.raccourcis-liste a:hover { color: #fff; background: #1b6440; border-color: #1b6440; }
+
+@media (max-width: 900px) { .duo { grid-template-columns: 1fr; } }

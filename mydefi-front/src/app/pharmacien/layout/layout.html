@@ -1,0 +1,48 @@
+<div class="shell">
+
+  <aside class="sidebar">
+
+    <a class="logo" routerLink="/">
+      <span class="logo-signe">✚</span>
+      <span>mydefi<span class="point">.</span></span>
+    </a>
+
+    <p class="titre-menu">ESPACE PHARMACIEN</p>
+
+    <nav class="menu">
+      @for (item of menu; track item.chemin) {
+        <a [routerLink]="item.chemin" routerLinkActive="actif">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            @switch (item.icone) {
+              @case ('home') { <path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/> }
+              @case ('box') { <path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/> }
+              @case ('pill') { <rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/> }
+              @case ('building') { <path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"/><path d="M14 10h5a1 1 0 0 1 1 1v10"/><path d="M3 21h18"/><path d="M8 8h2M8 12h2M8 16h2"/> }
+            }
+          </svg>
+          <span>{{ item.libelle }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="bas">
+      <div class="user">
+        <span class="avatar">{{ initiale() }}</span>
+        <div class="user-texte">
+          <strong>{{ nom() }}</strong>
+          <small>Pharmacien</small>
+        </div>
+      </div>
+
+      <a routerLink="/" class="lien-bas">↗ Retour à l'accueil</a>
+      <button type="button" class="deco" (click)="deconnecter()">Se déconnecter</button>
+    </div>
+
+  </aside>
+
+  <main class="contenu">
+    <router-outlet />
+  </main>
+
+</div>

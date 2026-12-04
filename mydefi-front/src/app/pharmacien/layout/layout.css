@@ -1,0 +1,44 @@
+:host { display: block; font-family: 'Segoe UI', Arial, sans-serif; }
+* { box-sizing: border-box; }
+
+.shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; background: #edf2ec; }
+
+/* ---------- SIDEBAR ---------- */
+.sidebar { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 32px 22px 22px; overflow-y: auto; background: #0e3b2b; color: #fff; }
+
+.logo { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; color: #fff; text-decoration: none; font-size: 26px; font-weight: 800; letter-spacing: -1px; }
+.logo-signe { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: #e3f0dc; color: #0e3b2b; font-size: 20px; }
+.point { color: #7fb592; }
+
+.titre-menu { margin: 0 0 14px 12px; font-size: 10px; font-weight: 700; letter-spacing: 2px; color: rgba(255, 255, 255, 0.6); }
+
+.menu { display: flex; flex-direction: column; gap: 6px; }
+.menu a { display: flex; align-items: center; gap: 14px; padding: 13px 14px; border-radius: 9px; color: rgba(255, 255, 255, 0.86); font-size: 14px; text-decoration: none; transition: 0.2s; }
+.menu a:hover { background: rgba(255, 255, 255, 0.08); }
+.menu a.actif { background: #1f5a42; color: #fff; font-weight: 650; }
+.ico { width: 20px; height: 20px; flex-shrink: 0; }
+
+.bas { margin-top: auto; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.user { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.avatar { width: 38px; height: 38px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: #2f8f5b; font-weight: 800; }
+.user-texte { display: flex; flex-direction: column; min-width: 0; }
+.user-texte strong { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-texte small { font-size: 11px; color: rgba(255, 255, 255, 0.65); }
+
+.lien-bas { display: block; padding: 8px 4px; margin-bottom: 10px; font-size: 12px; color: rgba(255, 255, 255, 0.78); text-decoration: none; }
+.lien-bas:hover { color: #fff; }
+
+.deco { width: 100%; padding: 11px; font: inherit; font-size: 13px; color: rgba(255, 255, 255, 0.9); background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 9px; cursor: pointer; transition: 0.2s; }
+.deco:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* ---------- CONTENU ---------- */
+.contenu { min-width: 0; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; padding: 18px 20px; }
+  .logo { margin-bottom: 18px; }
+  .titre-menu, .bas { display: none; }
+  .menu { flex-direction: row; flex-wrap: wrap; }
+}

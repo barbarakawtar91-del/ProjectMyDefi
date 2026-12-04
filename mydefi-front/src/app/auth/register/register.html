@@ -1,0 +1,150 @@
+
+<div class="auth-page">
+
+  <div class="auth-card">
+
+    <div class="logo">
+      <div class="logo-icon">M</div>
+      <h1>My<span>Defi</span></h1>
+    </div>
+
+    <div class="welcome">
+      <h2>Créer un compte</h2>
+      <p>Rejoignez MyDefi et profitez de nos services.</p>
+    </div>
+
+    <form [formGroup]="formulaire" (ngSubmit)="inscrire()">
+
+      <div class="form-group">
+        <label for="nom">Nom complet</label>
+        <input
+          id="nom"
+          type="text"
+          formControlName="nom"
+          placeholder="Votre nom complet"
+        />
+
+        <small *ngIf="formulaire.controls.nom.touched &&
+                      formulaire.controls.nom.invalid">
+          Le nom doit contenir au moins 3 caractères.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="exemple@email.com"
+        />
+
+        <small *ngIf="formulaire.controls.email.touched &&
+                      formulaire.controls.email.invalid">
+          Veuillez saisir une adresse email valide.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="motDePasse"
+          placeholder="Minimum 8 caractères"
+        />
+
+        <small *ngIf="formulaire.controls.motDePasse.touched &&
+                      formulaire.controls.motDePasse.invalid">
+          Le mot de passe doit contenir au moins 8 caractères.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Type de compte</label>
+
+        <select id="role" formControlName="role">
+          <option value="PATIENT">Patient</option>
+          <option value="PHARMACIEN">Pharmacien</option>
+        </select>
+      </div>
+
+      <!-- INFORMATIONS PHARMACIEN -->
+      <div *ngIf="formulaire.controls.role.value === 'PHARMACIEN'">
+
+        <h3>Informations de la pharmacie</h3>
+
+        <div class="form-group">
+          <label for="nomPharmacie">Nom de la pharmacie</label>
+          <input
+            id="nomPharmacie"
+            type="text"
+            formControlName="nomPharmacie"
+            placeholder="Ex : Pharmacie Centrale"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="adresse">Adresse</label>
+          <input
+            id="adresse"
+            type="text"
+            formControlName="adresse"
+            placeholder="Adresse de la pharmacie"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="telephone">Téléphone</label>
+          <input
+            id="telephone"
+            type="tel"
+            formControlName="telephone"
+            placeholder="06XXXXXXXX"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="latitude">Latitude</label>
+          <input
+            id="latitude"
+            type="number"
+            formControlName="latitude"
+            step="any"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="longitude">Longitude</label>
+          <input
+            id="longitude"
+            type="number"
+            formControlName="longitude"
+            step="any"
+          />
+        </div>
+
+      </div>
+
+      <div class="error-message" *ngIf="erreur">
+        {{ erreur }}
+      </div>
+
+      <button type="submit" [disabled]="chargement">
+        {{ chargement ? 'Création du compte...' : 'Créer mon compte' }}
+      </button>
+
+    </form>
+
+    <div class="login-link">
+      Vous avez déjà un compte ?
+      <a routerLink="/login">Se connecter</a>
+    </div>
+
+    <a routerLink="/" class="back-home">
+      ← Retour à l'accueil
+    </a>
+
+  </div>
+
+</div>

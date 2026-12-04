@@ -1,0 +1,51 @@
+<section class="entete">
+  <p class="eyebrow">GESTION DU RÉSEAU</p>
+  <h1>Pharmacies</h1>
+  <p class="intro">Validez ou refusez les demandes d'inscription des pharmacies.</p>
+</section>
+
+<div class="onglets" role="group" aria-label="Filtrer par état">
+  @for (o of onglets(); track o.cle) {
+    <button type="button" [class.actif]="filtre() === o.cle" (click)="filtre.set(o.cle)">
+      {{ o.libelle }} <span class="nombre">{{ o.nombre }}</span>
+    </button>
+  }
+</div>
+
+<section class="carte">
+  @if (visibles().length === 0) {
+    <p class="vide">Aucune pharmacie dans cette catégorie.</p>
+  } @else {
+    <div class="defile">
+      <table>
+        <thead>
+          <tr>
+            <th>Pharmacie</th>
+            <th>Ville</th>
+            <th>Responsable</th>
+            <th>État</th>
+            <th class="droite">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of visibles(); track p.id) {
+            <tr>
+              <td class="nom">{{ p.nom }}</td>
+              <td>{{ p.ville }}</td>
+              <td>{{ p.responsable }}</td>
+              <td><span class="badge" [class]="'badge ' + p.etat">{{ libelles[p.etat] }}</span></td>
+              <td class="droite">
+                @if (p.etat !== 'validee') {
+                  <button type="button" class="valider" (click)="decider(p, 'validee')">Valider</button>
+                }
+                @if (p.etat !== 'refusee') {
+                  <button type="button" class="refuser" (click)="decider(p, 'refusee')">Refuser</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

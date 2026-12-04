@@ -1,0 +1,72 @@
+
+<div class="auth-page">
+
+  <div class="auth-card">
+
+    <div class="logo">
+      <div class="logo-icon">M</div>
+      <h1>My<span>Defi</span></h1>
+    </div>
+
+    <div class="welcome">
+      <h2>Bienvenue !</h2>
+      <p>Connectez-vous à votre espace MyDefi.</p>
+    </div>
+
+    <form [formGroup]="formulaire" (ngSubmit)="connecter()">
+
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="exemple@email.com"
+        />
+
+        <small *ngIf="formulaire.controls.email.touched &&
+                      formulaire.controls.email.invalid">
+          Veuillez saisir une adresse email valide.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="motDePasse"
+          placeholder="Votre mot de passe"
+        />
+
+        <small *ngIf="formulaire.controls.motDePasse.touched &&
+                      formulaire.controls.motDePasse.invalid">
+          Le mot de passe est obligatoire.
+        </small>
+      </div>
+
+      <div class="error-message" *ngIf="erreur">
+        {{ erreur }}
+      </div>
+
+      <button type="submit" [disabled]="chargement">
+        {{ chargement ? 'Connexion...' : 'Se connecter' }}
+      </button>
+
+    </form>
+
+    <div class="register-link">
+      Vous n'avez pas de compte ?
+      <a routerLink="/register">Créer un compte</a>
+    </div>
+
+    <a routerLink="/" class="back-home">
+      ← Retour à l'accueil
+    </a>
+
+  </div>
+
+</div>
+

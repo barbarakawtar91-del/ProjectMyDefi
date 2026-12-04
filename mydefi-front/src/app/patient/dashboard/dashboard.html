@@ -1,0 +1,236 @@
+
+<div class="patient-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <a routerLink="/" class="brand">
+      <span class="brand-symbol">✳</span>
+      <span>mydefi<span class="brand-dot">.</span></span>
+    </a>
+
+    <div class="sidebar-content">
+
+      <p class="menu-title">ESPACE PERSONNEL</p>
+
+      <nav class="navigation">
+
+        <a routerLink="/patient/dashboard"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">
+          <span class="nav-symbol">⌂</span>
+          <span>Vue d'ensemble</span>
+        </a>
+
+        <a routerLink="/patient/recherche"
+           routerLinkActive="active">
+          <span class="nav-symbol">⌕</span>
+          <span>Médicaments</span>
+        </a>
+
+        <a routerLink="/patient/profil"
+           routerLinkActive="active">
+          <span class="nav-symbol">
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+            </svg>
+          </span>
+          <span>Mon profil</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <p class="menu-title">INFORMATIONS</p>
+
+      <div class="sidebar-info">
+        <span class="info-symbol">i</span>
+        <div>
+          <strong>Besoin d'aide ?</strong>
+          <p>Notre plateforme vous accompagne dans votre recherche.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sidebar-bottom">
+
+      <a routerLink="/" class="logout-link">
+        <span>↗</span>
+        Retour à l'accueil
+      </a>
+
+      <div class="sidebar-version">MYDEFI · 2026</div>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="breadcrumb">
+        <span>MyDefi</span>
+        <span class="breadcrumb-separator">/</span>
+        <strong>Mon espace</strong>
+      </div>
+
+      <div class="user-area">
+
+        <div class="user-text">
+          <strong>{{ patient.nom }}</strong>
+          <span>{{ patient.role }}</span>
+        </div>
+
+        <div class="user-avatar">
+          {{ initiale }}
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- INTRODUCTION -->
+    <section class="intro-section">
+
+      <div class="intro-left">
+
+        <span class="eyebrow">
+          <span class="eyebrow-line"></span>
+          VOTRE ESPACE SANTÉ
+        </span>
+
+        <h1>
+          Prendre soin de soi,
+          <span>en toute simplicité.</span>
+        </h1>
+
+        <p class="intro-description">
+          Bienvenue {{ patient.nom }}. Retrouvez facilement
+          vos médicaments et identifiez les pharmacies
+          qui peuvent répondre à vos besoins.
+        </p>
+
+        <a routerLink="/patient/recherche" class="main-button">
+          Rechercher un médicament
+          <span>↗</span>
+        </a>
+
+      </div>
+
+      <div class="intro-art">
+
+        <div class="art-circle circle-one"></div>
+        <div class="art-circle circle-two"></div>
+
+        <div class="art-center">
+          <span class="art-cross">✳</span>
+          <span class="art-caption">MYDEFI CARE</span>
+          <span class="art-status">Espace patient</span>
+        </div>
+
+        <div class="art-note">
+          <span class="note-dot"></span>
+          La santé à portée de main
+        </div>
+
+        <span class="art-number">01</span>
+
+      </div>
+
+    </section>
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">COMMENCEZ ICI</span>
+          <h2>Que recherchez-vous aujourd'hui ?</h2>
+        </div>
+
+        <span class="section-number">01 / 03</span>
+
+      </div>
+
+      <a routerLink="/patient/recherche" class="search-entry">
+
+        <div class="search-entry-icon">⌕</div>
+
+        <div class="search-entry-text">
+          <strong>Rechercher un médicament</strong>
+          <span>Entrez le nom de votre médicament pour commencer.</span>
+        </div>
+
+        <span class="search-arrow">↗</span>
+
+      </a>
+
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">VOTRE ESPACE</span>
+          <h2>Vos services</h2>
+        </div>
+
+      </div>
+
+      <div class="services-list">
+
+        <a routerLink="/patient/recherche" class="service-row">
+
+          <span class="service-index">01</span>
+
+          <div class="service-content">
+            <h3>Recherche de médicaments</h3>
+            <p>Accédez rapidement aux médicaments recherchés.</p>
+          </div>
+
+          <span class="service-arrow">↗</span>
+
+        </a>
+
+        <a routerLink="/patient/profil" class="service-row">
+
+          <span class="service-index">02</span>
+
+          <div class="service-content">
+            <h3>Informations personnelles</h3>
+            <p>Consultez et gérez les informations de votre profil.</p>
+          </div>
+
+          <span class="service-arrow">↗</span>
+
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+
+      <span>MyDefi © 2026</span>
+      <span>Votre santé, notre priorité.</span>
+
+    </footer>
+
+  </main>
+
+</div>

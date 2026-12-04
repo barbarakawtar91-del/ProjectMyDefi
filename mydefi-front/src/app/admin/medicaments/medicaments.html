@@ -1,0 +1,78 @@
+<section class="entete">
+  <p class="eyebrow">CATALOGUE</p>
+  <h1>Médicaments</h1>
+  <p class="intro">Ajoutez, recherchez et retirez les références du catalogue.</p>
+</section>
+
+<!-- AJOUT -->
+<section class="carte">
+  <h2>Ajouter un médicament</h2>
+
+  <form class="ajout" (ngSubmit)="ajouter()" novalidate>
+    <div class="champ">
+      <label for="nom">Nom</label>
+      <input id="nom" name="nom" [(ngModel)]="nouveau.nom" placeholder="Ex : Doliprane" autocomplete="off" />
+    </div>
+
+    <div class="champ">
+      <label for="dosage">Dosage</label>
+      <input id="dosage" name="dosage" [(ngModel)]="nouveau.dosage" placeholder="Ex : 500 mg" autocomplete="off" />
+    </div>
+
+    <div class="champ">
+      <label for="forme">Forme</label>
+      <select id="forme" name="forme" [(ngModel)]="nouveau.forme">
+        @for (f of formes; track f) { <option [value]="f">{{ f }}</option> }
+      </select>
+    </div>
+
+    <button type="submit" class="principal">Ajouter</button>
+  </form>
+
+  @if (erreur()) { <p class="message erreur" role="alert">{{ erreur() }}</p> }
+  @if (succes()) { <p class="message succes" role="status">{{ succes() }}</p> }
+</section>
+
+<!-- LISTE -->
+<section class="carte liste">
+  <div class="liste-haut">
+    <h2>Catalogue <span class="compte">{{ visibles().length }} / {{ produits().length }}</span></h2>
+    <input type="search" class="recherche" placeholder="Rechercher un médicament…"
+           aria-label="Rechercher un médicament" (input)="onRecherche($event)" />
+  </div>
+
+  @if (visibles().length === 0) {
+    <p class="vide">Aucun médicament trouvé.</p>
+  } @else {
+    <div class="defile">
+      <table>
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Dosage</th>
+            <th>Forme</th>
+            <th class="droite">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of visibles(); track p.id) {
+            <tr>
+              <td class="nom">{{ p.nom }}</td>
+              <td>{{ p.dosage || '—' }}</td>
+              <td><span class="forme">{{ p.forme }}</span></td>
+              <td class="droite">
+                @if (aSupprimer() === p.id) {
+                  <span class="confirm">Supprimer ce médicament ?</span>
+                  <button type="button" class="danger" (click)="supprimer(p)">Confirmer</button>
+                  <button type="button" class="neutre" (click)="annuler()">Annuler</button>
+                } @else {
+                  <button type="button" class="suppr" (click)="demanderSuppression(p)">Supprimer</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

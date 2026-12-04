@@ -1,0 +1,211 @@
+
+<section class="entete">
+  <p class="eyebrow">COMPTES</p>
+  <h1>Utilisateurs</h1>
+  <p class="intro">
+    Recherchez, activez, désactivez ou supprimez des comptes.
+  </p>
+</section>
+
+<div class="barre">
+
+  <!-- FILTRES PAR ROLE -->
+  <div class="onglets" role="group" aria-label="Filtrer par rôle">
+    @for (o of onglets(); track o.cle) {
+      <button
+        type="button"
+        [class.actif]="filtre() === o.cle"
+        (click)="filtre.set(o.cle)">
+
+        {{ o.libelle }}
+        <span class="nombre">{{ o.nombre }}</span>
+      </button>
+    }
+  </div>
+
+  <!-- RECHERCHE -->
+  <input
+    type="search"
+    class="recherche"
+    placeholder="Rechercher par nom ou e-mail..."
+    aria-label="Rechercher un utilisateur"
+    (input)="onRecherche($event)"
+  />
+
+</div>
+
+<section class="carte">
+
+  <!-- CHARGEMENT -->
+  @if (chargement()) {
+
+    <p class="vide">
+      Chargement des utilisateurs...
+    </p>
+
+  }
+
+  <!-- ERREUR -->
+  @else if (erreur()) {
+
+    <div class="vide">
+      <p>{{ erreur() }}</p>
+
+      <button
+        type="button"
+        class="neutre"
+        (click)="chargerUtilisateurs()">
+        Réessayer
+      </button>
+    </div>
+
+  }
+
+  <!-- AUCUN UTILISATEUR -->
+  @else if (visibles().length === 0) {
+
+    <p class="vide">
+      Aucun utilisateur trouvé.
+    </p>
+
+  }
+
+  <!-- TABLEAU DES UTILISATEURS -->
+  @else {
+
+    <div class="defile">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Utilisateur</th>
+            <th>Rôle</th>
+            <th>État</th>
+            <th class="droite">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (u of visibles(); track u.id) {
+
+            <tr>
+
+              <!-- IDENTITE -->
+              <td>
+                <div class="identite">
+
+                  <span class="avatar">
+                    {{ initiale(u) }}
+                  </span>
+
+                  <div>
+                    <p class="nom">
+                      {{ u.nom }}
+                    </p>
+
+                    <small>
+                      {{ u.email }}
+                    </small>
+                  </div>
+
+                </div>
+              </td>
+
+              <!-- ROLE -->
+              <td>
+                <span
+                  class="badge"
+                  [class]="'badge ' + u.role.toLowerCase()">
+
+                  {{ libelles[u.role] }}
+
+                </span>
+              </td>
+
+              <!-- ETAT -->
+              <td>
+                <span
+                  class="etat"
+                  [class.on]="u.actif">
+
+                  {{ u.actif ? 'Actif' : 'Désactivé' }}
+
+                </span>
+              </td>
+
+              <!-- ACTIONS -->
+              <td class="droite">
+
+                @if (u.role === 'ADMIN') {
+
+                  <span class="protege">
+                    Compte protégé
+                  </span>
+
+                }
+
+                @else if (aSupprimer() === u.id) {
+
+                  <span class="confirm">
+                    Supprimer ce compte ?
+                  </span>
+
+                  <button
+                    type="button"
+                    class="danger"
+                    (click)="supprimer(u)">
+
+                    Confirmer
+
+                  </button>
+
+                  <button
+                    type="button"
+                    class="neutre"
+                    (click)="annuler()">
+
+                    Annuler
+
+                  </button>
+
+                }
+
+                @else {
+
+                  <button
+                    type="button"
+                    class="neutre"
+                    (click)="basculer(u)">
+
+                    {{ u.actif ? 'Désactiver' : 'Activer' }}
+
+                  </button>
+
+                  <button
+                    type="button"
+                    class="suppr"
+                    (click)="demanderSuppression(u)">
+
+                    Supprimer
+
+                  </button>
+
+                }
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  }
+
+</section>

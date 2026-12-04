@@ -1,0 +1,61 @@
+:host { display: block; color: #183b30; font-family: 'Segoe UI', system-ui, Arial, sans-serif; font-size: 0.95rem; }
+
+.entete { margin-bottom: 22px; }
+.eyebrow { margin: 0 0 10px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; color: #4d7a5e; }
+h1 { margin: 0 0 6px; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.01em; color: #173a2a; }
+.intro { margin: 0; color: #4d5d53; }
+p { margin: 0; }
+
+/* ---------- BARRE ---------- */
+.barre { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.onglets { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.onglets button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; font: inherit; font-size: 0.86rem; font-weight: 600; color: #4d6657; background: #fff; border: 1px solid #c9dccf; border-radius: 999px; cursor: pointer; transition: 0.2s ease; }
+.onglets button:hover { border-color: #2f5d41; }
+.onglets button.actif { color: #fff; background: #173a2a; border-color: #173a2a; }
+
+.nombre { min-width: 22px; padding: 1px 7px; font-size: 0.75rem; text-align: center; color: #173a2a; background: #e3f0e7; border-radius: 999px; }
+.actif .nombre { color: #fff; background: rgba(255, 255, 255, 0.2); }
+
+.recherche { width: 300px; max-width: 100%; padding: 10px 12px; font: inherit; color: #183b30; background: #fff; border: 1px solid #c9dccf; border-radius: 8px; }
+.recherche:focus { outline: none; border-color: #1b6440; box-shadow: 0 0 0 3px rgba(27, 100, 64, 0.15); }
+
+/* ---------- TABLEAU ---------- */
+.carte { background: #fff; border: 1px solid #e3ebe5; border-radius: 12px; }
+.defile { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+
+th { padding: 14px 20px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-align: left; text-transform: uppercase; color: #4d5d53; border-bottom: 1px solid #e8eee9; }
+td { padding: 14px 20px; border-bottom: 1px solid #f0f4f0; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafcfa; }
+.droite { text-align: right; white-space: nowrap; }
+
+.identite { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 38px; height: 38px; display: grid; place-items: center; flex-shrink: 0; border-radius: 50%; background: #e3f0e7; color: #173a2a; font-weight: 800; }
+.nom { font-weight: 600; color: #173a2a; }
+small { color: #4d5d53; }
+
+/* ---------- BADGES ---------- */
+.badge { display: inline-block; padding: 4px 11px; font-size: 0.78rem; font-weight: 700; border-radius: 999px; }
+.badge.patient { color: #1f6b45; background: #e1f0e5; }
+.badge.pharmacien { color: #1d4f91; background: #e4eefb; }
+.badge.admin { color: #5b2a86; background: #f0e8f8; }
+
+.etat { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #6b756f; }
+.etat::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #b8c2bb; }
+.etat.on { color: #1f6b45; }
+.etat.on::before { background: #2f8f5b; }
+
+/* ---------- BOUTONS ---------- */
+.suppr, .danger, .neutre { margin-left: 8px; padding: 7px 14px; font: inherit; font-size: 0.82rem; font-weight: 600; border-radius: 7px; cursor: pointer; transition: 0.2s ease; }
+.neutre { color: #35584a; background: #fff; border: 1px solid #c9dccf; }
+.neutre:hover { background: #eef5ef; }
+.suppr { color: #b42318; background: #fff; border: 1px solid #e7b8b3; }
+.suppr:hover { background: #fdecea; }
+.danger { color: #fff; background: #b42318; border: 1px solid #b42318; }
+.danger:hover { background: #8f1a11; }
+.confirm { font-size: 0.82rem; color: #b42318; }
+.protege { font-size: 0.82rem; font-style: italic; color: #6b756f; }
+
+.vide { padding: 44px 20px; text-align: center; color: #4d5d53; }
